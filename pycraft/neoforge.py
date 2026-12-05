@@ -383,10 +383,10 @@ class NeoforgeItemMaterial:
         else:
             repair_line = "() -> Ingredient.of(Items.IRON_INGOT)"
 
-        if not self.name.lower().__contains__("_tier") or not self.name.lower().__contains__("_material"):
-            material_name = self.name + "_material"
-        else:
+        if "_tier" in self.name.lower() or "_material" in self.name.lower():
             material_name = self.name
+        else:
+            material_name = self.name  + "_material"
         material_name = material_name.upper()
 
         block = f"""public static final Tier {material_name} = new SimpleTier(
