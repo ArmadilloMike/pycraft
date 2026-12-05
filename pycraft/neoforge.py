@@ -291,13 +291,13 @@ class NeoforgePickaxe:
         prop_string = "\n            ".join(properties)
 
         code = f'''public static final DeferredItem<PickaxeItem> {self.item_id.upper()} = ITEMS.registerItem(
-    "{self.item_id}", 
-    props -> new PickaxeItem(
-        {self.item_material.name.upper()},
-        props
-            {prop_string}
-    )
-);'''
+        "{self.item_id}", 
+        props -> new PickaxeItem(
+            {self.item_material.name.upper()},
+            props
+                {prop_string}
+        )
+    );'''
         return code
 
     def gen_lang_lines(self) -> dict:
