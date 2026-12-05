@@ -24,6 +24,9 @@ public class ModItems {
             {{ item.food_properties.gen_food_properties_line(item.item_id) }}
         {% endif %}
     {% endif %}
+    {% if item.__class__.__name__ == 'NeoforgePickaxe' %}
+    {{ item.item_material.gen_java_code() }}
+    {% endif %}
     {{ item.gen_java_code() }}
 {% endfor %}
 
