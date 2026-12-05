@@ -258,7 +258,7 @@ class NeoforgePickaxe:
 
     def gen_java_code(self) -> str:
         properties = [
-            f'.attributes({self.item_name}.createAttributes({self.item_material.name.upper()}, {float(self.damage_bonus)}f, {float(self.attack_speed_modifier)}))']
+            f'.attributes(PickaxeItem.createAttributes({self.item_material.name.upper()}, {float(self.damage_bonus)}f, {float(self.attack_speed_modifier)}f))']
         if self.rarity is not None:
             if self.rarity == 1:
                 rarity_line = ".rarity(Rarity.COMMON)"
