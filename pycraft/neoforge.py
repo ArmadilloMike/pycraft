@@ -361,7 +361,7 @@ class NeoforgeFoodProperties:
         prop_string = "\n            ".join(properties)
 
         code = f'''public static final net.minecraft.world.food.FoodProperties {item_id.upper() + "_PROPERTIES"} = new net.minecraft.world.food.FoodProperties.Builder()
-                       {prop_string}'''
+    {prop_string}'''
         return code
 
 @dataclass
