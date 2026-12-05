@@ -212,8 +212,8 @@ class NeoforgeItem:
         prop_string = "\n            ".join(properties)
 
         code = f'''public static final DeferredItem<Item> {self.item_id.upper()} = 
-                ITEMS.registerSimpleItem("{self.item_id}", new Item.Properties()
-                    {prop_string});'''
+    ITEMS.registerSimpleItem("{self.item_id}", new Item.Properties()
+        {prop_string});'''
         return code
 
     def gen_lang_lines(self) -> dict:
