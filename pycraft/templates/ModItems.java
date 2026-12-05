@@ -21,7 +21,7 @@ public class ModItems {
 {% for item in items %}
     {% if item.__class__.__name__ == 'NeoforgeItem' %}
         {% if item.food_properties is not none %}
-            {{ item.food_properties.gen_food_properties_line(item.item_id) }}
+    {{ item.food_properties.gen_food_properties_line(item.item_id) }}
         {% endif %}
     {% endif %}
     {% if item.__class__.__name__ == 'NeoforgePickaxe' %}
