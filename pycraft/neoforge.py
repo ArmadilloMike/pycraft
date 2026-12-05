@@ -383,7 +383,7 @@ class NeoforgeItemMaterial:
         else:
             repair_line = "() -> Ingredient.of(Items.IRON_INGOT)"
 
-        if not self.name.lower().__contains__("_tier") or not self.name.lower().__contains__("_tier"):
+        if not self.name.lower().__contains__("_tier") or not self.name.lower().__contains__("_material"):
             material_name = self.name + "_material"
         else:
             material_name = self.name
