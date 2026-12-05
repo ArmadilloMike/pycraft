@@ -396,5 +396,5 @@ class NeoforgeItemMaterial:
     {float(self.damage_modifier)}F,
     {self.enchantability},
     {repair_line}
-);"""
+    );"""
         return block
