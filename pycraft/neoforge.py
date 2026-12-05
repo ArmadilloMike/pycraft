@@ -239,6 +239,90 @@ class NeoforgeItem:
             json.dump(model_json, file, indent=4)
 
 @dataclass
+class NeoforgePickaxe:
+    """A NeoForge item definition"""
+    item_name: str
+    texture: "NeoforgeItemTexture"
+    config: ModConfig
+    item_material: "NeoforgeItemMaterial"
+    damage_bonus: float | int = 1.0
+    attack_speed_modifier: float | int = -2.8
+    item_description: str | None = None
+    max_stack_size: int | None = None
+    durability: int | None = None
+    fire_resistant: bool = False
+    rarity: int | None = None
+
+    def __post_init__(self) -> None:
+        self.item_id = self.item_name.lower().replace(" ", "_")
+
+    def gen_java_code(self) -> str:
+        properties = [
+            f'.attributes({self.item_name}.createAttributes({self.item_material.name.upper()}, {float(self.damage_bonus)}f, {float(self.attack_speed_modifier)}))']
+        if self.rarity is not None:
+            if self.rarity == 1:
+                rarity_line = ".rarity(Rarity.COMMON)"
+            elif self.rarity == 2:
+                rarity_line = ".rarity(Rarity.UNCOMMON)"
+            elif self.rarity == 3:
+                rarity_line = ".rarity(Rarity.RARE)"
+            elif self.rarity == 4:
+                rarity_line = ".rarity(Rarity.EPIC)"
+            elif self.rarity < 0:
+                rarity_line = ".rarity(Rarity.COMMON)"
+            elif self.rarity > 4:
+                rarity_line = ".rarity(Rarity.EPIC)"
+            else:
+                rarity_line = ".rarity(Rarity.COMMON)"
+        else:
+            rarity_line = ".rarity(Rarity.COMMON)"
+        if self.max_stack_size is not None:
+            properties.append(f".stacksTo({self.max_stack_size})")
+        if self.durability is not None:
+            properties.append(f".durability({self.durability})")
+        if getattr(self, 'fire_resistant', False):
+            properties.append(".fireResistant()")
+        if rarity_line:
+            properties.append(rarity_line)
+        if self.item_description is not None:
+            properties.append(f'.withDescription(Component.translatable("item.{self.config.mod_id}.{self.item_id}.desc"))')
+
+
+        prop_string = "\n            ".join(properties)
+
+        code = f'''public static final DeferredItem<PickaxeItem> {self.item_id.upper()} = ITEMS.registerItem(
+    "{self.item_id}", 
+    props -> new PickaxeItem(
+        {self.item_material.name.upper()},
+        props
+            {prop_string}
+    )
+);'''
+        return code
+
+    def gen_lang_lines(self) -> dict:
+        """Generate the lines for the language file. Returns a dict wih the info"""
+        en_us = {
+            f"item.{self.config.mod_id}.{self.item_id}": self.item_name,
+            f"item.{self.config.mod_id}.{self.item_id}.desc": self.item_description
+        }
+        return en_us
+
+    def gen_texture_files(self) -> None:
+        """Generate the model files and move the texture"""
+        texture_path = Path(f"{self.config.mod_id}-modfiles/src/main/resources/assets/{self.config.mod_id}/textures/item/")
+        texture_path.mkdir(parents=True, exist_ok=True)
+        model_dir = Path(f"{self.config.mod_id}-modfiles/src/main/resources/assets/{self.config.mod_id}/models/item/")
+        model_path = Path(f"{self.config.mod_id}-modfiles/src/main/resources/assets/{self.config.mod_id}/models/item/{self.item_id}.json")
+        model_json = self.texture.gen_model_file()
+        model_dir.mkdir(parents=True, exist_ok=True)
+
+        shutil.copy(self.texture.texture_path, f"{str(texture_path)}/{self.item_id}.png")
+
+        with open(model_path, "w") as file:
+            json.dump(model_json, file, indent=4)
+
+@dataclass
 class NeoforgeItemTexture:
     """A texture for a neoforge item"""
     item_name: str
