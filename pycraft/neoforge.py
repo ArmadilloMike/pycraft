@@ -304,10 +304,15 @@ class NeoforgePickaxe:
 
     def gen_lang_lines(self) -> dict:
         """Generate the lines for the language file. Returns a dict wih the info"""
-        en_us = {
-            f"item.{self.config.mod_id}.{self.item_id}": self.item_name,
-            f"item.{self.config.mod_id}.{self.item_id}.desc": self.item_description
-        }
+        if self.item_description is not None:
+            en_us = {
+                f"item.{self.config.mod_id}.{self.item_id}": self.item_name,
+                f"item.{self.config.mod_id}.{self.item_id}.desc": self.item_description
+            }
+        else:
+            en_us = {
+                f"item.{self.config.mod_id}.{self.item_id}": self.item_name
+            }
         return en_us
 
     def gen_texture_files(self) -> None:
