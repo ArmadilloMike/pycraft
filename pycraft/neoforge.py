@@ -249,7 +249,6 @@ class NeoforgePickaxe:
     attack_speed_modifier: float | int = -2.8
     item_description: str | None = None
     max_stack_size: int | None = None
-    durability: int | None = None
     fire_resistant: bool = False
     rarity: int | None = None
 
@@ -278,8 +277,6 @@ class NeoforgePickaxe:
             rarity_line = ".rarity(Rarity.COMMON)"
         if self.max_stack_size is not None:
             properties.append(f".stacksTo({self.max_stack_size})")
-        if self.durability is not None:
-            properties.append(f".durability({self.durability})")
         if getattr(self, 'fire_resistant', False):
             properties.append(".fireResistant()")
         if rarity_line:
