@@ -292,7 +292,23 @@ class NeoforgePickaxe:
 
         prop_string = "\n            ".join(properties)
 
-        code = f'''public static final DeferredItem<PickaxeItem> {self.item_id.upper()} = ITEMS.registerItem(
+        if self.item_description is not None:
+            code = f'''public static final DeferredItem<PickaxeItem> {self.item_id.upper()} = ITEMS.registerItem(
+        "{self.item_id}", 
+        props -> new PickaxeItem(
+            {self.item_material.name.upper()},
+            props
+                {prop_string}
+        ) {{
+            @Override
+            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {{
+                tooltipComponents.add(Component.translatable("item.{self.config.mod_id}.{self.item_id}.desc"));
+                super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+            }}
+        }}
+    );'''
+        else:
+            code = f'''public static final DeferredItem<PickaxeItem> {self.item_id.upper()} = ITEMS.registerItem(
         "{self.item_id}", 
         props -> new PickaxeItem(
             {self.item_material.name.upper()},
