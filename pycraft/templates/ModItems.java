@@ -2,17 +2,16 @@ package {{ group_id }}.item;
 
 import {{ group_id }}.{{ class_name }};
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.SimpleTier;
-import net.minecraft.world.item.PickaxeItem;
+
+import java.util.List;
 
 public class ModItems {
     // Create the register for items
