@@ -129,6 +129,10 @@ Example mod description.
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(rendered_file)
 
+        if Path(self.lang_file_loc).exists():
+            with open(self.lang_file_loc, "w") as file:
+                json.dump({}, file)
+
         for item in items:
             lang_lines = item.gen_lang_lines()
             self._add_entries_to_lang_file(lang_lines)
