@@ -210,14 +210,27 @@ class NeoforgeItem:
             properties.append(rarity_line)
         if self.food_properties is not None:
             properties.append(f".food({self.item_id.upper() + "_PROPERTIES"})")
-        if self.item_description is not None:
-            properties.append(f'.withDescription(Component.translatable("item.{self.config.mod_id}.{self.item_id}.desc"))')
 
         prop_string = "\n            ".join(properties)
-
-        code = f'''public static final DeferredItem<Item> {self.item_id.upper()} = 
-    ITEMS.registerSimpleItem("{self.item_id}", new Item.Properties()
-        {prop_string});'''
+        if self.item_description is not None:
+            code = f'''public static final DeferredItem<Item> {self.item_id.upper()} = ITEMS.registerItem(
+        "{self.item_id}",
+        props -> new Item(props
+            {prop_string}
+        ) {{
+            @Override
+            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {{
+                tooltipComponents.add(Component.translatable("item.{self.config.mod_id}.{self.item_id}.desc"));
+                super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+            }}
+        }}
+    );'''
+        else:
+            code = f'''public static final DeferredItem<Item> {self.item_id.upper()} = ITEMS.registerSimpleItem(
+        "{self.item_id}",
+        new Item.Properties()
+            {prop_string}
+    );'''
         return code
 
     def gen_lang_lines(self) -> dict:
