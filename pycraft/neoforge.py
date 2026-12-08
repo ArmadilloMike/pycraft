@@ -429,10 +429,10 @@ class NeoforgeItemMaterial:
 
         block = f"""public static final Tier {material_name} = new SimpleTier(
     BlockTags.INCORRECT_FOR_IRON_TOOL,
-    {self.durability},
-    {float(self.mining_speed)}F,
-    {float(self.damage_modifier)}F,
-    {self.enchantability},
-    {repair_line}
+        {self.durability},
+        {float(self.mining_speed)}F,
+        {float(self.damage_modifier)}F,
+        {self.enchantability},
+        {repair_line}
     );"""
         return block
