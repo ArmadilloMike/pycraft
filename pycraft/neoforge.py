@@ -360,6 +360,7 @@ class NeoforgePickaxe:
         with open(model_path, "w") as file:
             json.dump(model_json, file, indent=4)
 
+@dataclass
 class NeoforgeShovel:
     """A NeoForge Shovel Item"""
     item_name: str
