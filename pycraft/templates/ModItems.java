@@ -18,17 +18,23 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS =
         DeferredRegister.createItems({{ class_name }}.MODID);
 
+{% set seen = namespace(materials=[], food_props=[]) %}
 {% for item in items %}
     {% if item.__class__.__name__ == 'NeoforgeItem' %}
-        {% if item.food_properties is not none %}
+        {% if item.food_properties is not none and item.food_properties not in seen.food_props %}
     {{ item.food_properties.gen_food_properties_line(item.item_id) }}
+            {% set seen.food_props = seen.food_props + [item.food_properties] %}
         {% endif %}
     {% endif %}
-    {% if item.__class__.__name__ == 'NeoforgePickaxe' %}
+    {% if item.__class__.__name__ in ['NeoforgePickaxe', 'NeoforgeShovel'] %}
+        {% if item.item_material not in seen.materials %}
     {{ item.item_material.gen_java_code() }}
+            {% set seen.materials = seen.materials + [item.item_material] %}
+        {% endif %}
     {% endif %}
     {{ item.gen_java_code() }}
 {% endfor %}
+
 
     // A method to hook this register into your main mod event bus
     public static void register(IEventBus eventBus) {
