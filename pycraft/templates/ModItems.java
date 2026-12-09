@@ -26,7 +26,7 @@ public class ModItems {
             {% set seen.food_props = seen.food_props + [item.food_properties] %}
         {% endif %}
     {% endif %}
-    {% if item.__class__.__name__ in ['NeoforgePickaxe', 'NeoforgeShovel', 'NeoforgeAxe', 'NeoforgeHoe'] %}
+    {% if item.__class__.__name__ in ['NeoforgePickaxe', 'NeoforgeShovel', 'NeoforgeAxe', 'NeoforgeHoe', 'NeoforgeSord'] %}
         {% if item.item_material not in seen.materials %}
     {{ item.item_material.gen_java_code() }}
             {% set seen.materials = seen.materials + [item.item_material] %}
